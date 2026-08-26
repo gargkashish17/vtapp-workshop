@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kashish // Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root {
+  --black: #0b0d0c;
+  --black-2: #14181b;
+  --black-3: #1d2320;
+  --maroon: #5c1a2b;
+  --maroon-bright: #a8324a;
+  --sage: #8fa888;
+  --sage-light: #cdd9c6;
+  --text: #e6e6e0;
+  --text-dim: #9aa39a;
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* scanline texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.025) 0px,
+    rgba(255,255,255,0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 999;
+  mix-blend-mode: overlay;
+}
+
+/* vignette */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+  z-index: 998;
+}
+
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: 1px; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  color: var(--sage);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.8rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ============ NAV ============ */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  background: rgba(11,13,12,0.85);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--maroon);
+}
+.logo { font-family: var(--font-display); font-size: 1.3rem; color: var(--sage-light); }
+.logo span { color: var(--maroon-bright); animation: blink 1.2s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.nav-links { display: flex; gap: 32px; font-family: var(--font-mono); font-size: 0.95rem; }
+.nav-links a {
+  position: relative;
+  padding-bottom: 4px;
+  color: var(--text-dim);
+  transition: color .25s;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute; left: 0; bottom: 0;
+  width: 0; height: 2px;
+  background: var(--sage);
+  transition: width .25s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--sage-light); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 6%;
+}
+
+.glitch {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 8vw, 5.5rem);
+  color: var(--sage-light);
+  position: relative;
+  text-shadow: 2px 2px var(--maroon-bright);
+  width: fit-content;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+}
+.glitch::before {
+  color: var(--maroon-bright);
+  animation: glitchTop 3.5s infinite linear alternate-reverse;
+  clip-path: inset(0 0 60% 0);
+}
+.glitch::after {
+  color: var(--sage);
+  animation: glitchBottom 2.5s infinite linear alternate-reverse;
+  clip-path: inset(60% 0 0 0);
+}
+@keyframes glitchTop { 0%{transform:translate(0,0);} 20%{transform:translate(-3px,-2px);} 40%{transform:translate(2px,1px);} 60%{transform:translate(-2px,2px);} 100%{transform:translate(0,0);} }
+@keyframes glitchBottom { 0%{transform:translate(0,0);} 25%{transform:translate(3px,1px);} 50%{transform:translate(-2px,-1px);} 75%{transform:translate(2px,-2px);} 100%{transform:translate(0,0);} }
+
+.tagline { font-family: var(--font-mono); color: var(--sage); margin-top: 16px; font-size: 1.05rem; }
+.hero p.desc { margin-top: 20px; max-width: 560px; color: var(--text-dim); }
+
+.btn {
+  display: inline-block;
+  margin-top: 30px;
+  margin-right: 14px;
+  padding: 14px 30px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--black);
+  background: var(--sage);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background .2s, transform .2s;
+}
+.btn:hover { background: var(--maroon-bright); color: var(--text); transform: translateY(-2px); }
+.btn.outline { background: transparent; border: 1px solid var(--sage); color: var(--sage); }
+.btn.outline:hover { background: var(--sage); color: var(--black); }
+
+/* ============ SECTIONS / CARDS ============ */
+section { padding: 70px 6%; position: relative; }
+.section-title { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 40px; color: var(--sage-light); }
+
+.grid { display: grid; gap: 24px; }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.card {
+  background: var(--black-2);
+  border: 1px solid var(--black-3);
+  border-left: 3px solid var(--maroon-bright);
+  padding: 26px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  transition: border-color .25s, transform .25s;
+}
+.card:hover { border-left-color: var(--sage); transform: translateY(-4px); }
+.card h3 { color: var(--sage-light); margin-bottom: 10px; font-size: 1.2rem; }
+.card p { color: var(--text-dim); font-size: 0.95rem; }
+.card .tag { font-family: var(--font-mono); color: var(--sage); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ============ FOOTER ============ */
+footer {
+  padding: 40px 6%;
+  border-top: 1px solid var(--black-3);
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+footer .badge { color: var(--sage); }
+
+/* ============ MODAL ============ */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2000;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s;
+}
+.modal-overlay.show { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--black-2);
+  border: 1px solid var(--maroon-bright);
+  padding: 36px;
+  max-width: 420px;
+  width: 90%;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  text-align: center;
+  transform: translateY(-10px);
+  transition: transform .3s;
+}
+.modal-overlay.show .modal { transform: translateY(0); }
+.modal h3 { color: var(--sage-light); margin-bottom: 12px; font-size: 1.3rem; }
+.modal p { color: var(--text-dim); margin-bottom: 22px; font-size: 0.95rem; }
+
+/* ============ ARCADE GAMES ============ */
+.game-box {
+  background: var(--black-2);
+  border: 1px solid var(--black-3);
+  padding: 30px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 420px;
+  margin: 20px auto 0;
+}
+.memory-card {
+  aspect-ratio: 1;
+  background: var(--black-3);
+  border: 1px solid var(--maroon);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .3s, background .3s;
+}
+.memory-card.flipped { background: var(--maroon); }
+.memory-card.matched { background: var(--sage); color: var(--black); border-color: var(--sage); cursor: default; }
+
+.sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  max-width: 260px;
+  margin: 20px auto 0;
+}
+.sudoku-grid input {
+  aspect-ratio: 1;
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  background: var(--black-3);
+  border: 1px solid var(--maroon);
+  color: var(--sage-light);
+}
+.sudoku-grid input:disabled { background: var(--black); color: var(--text-dim); }
+
+.game-msg { margin-top: 16px; font-family: var(--font-mono); color: var(--sage); min-height: 24px; text-align: center; }
+.game-msg.error { color: var(--maroon-bright); }
+
+@media (max-width: 640px) {
+  nav { flex-direction: column; gap: 14px; }
+  .nav-links { gap: 20px; font-size: 0.85rem; }
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">KASHISH<span>_</span></div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="interests.html">Interests</a>
+    <a href="arcade.html">Arcade</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="eyebrow">// Student Developer</span>
+  <h1 class="glitch" data-text="KASHISH">KASHISH</h1>
+  <p class="tagline">CSE CORE ⌁ VIT-AP UNIVERSITY ⌁ STATUS: ONLINE</p>
+  <p class="desc">Engineering student, sudoku enthusiast, and certified coffee addict. Welcome to my corner of the net.</p>
+  <a href="interests.html" class="btn">Explore Interests</a>
+  <a href="arcade.html" class="btn outline">Enter Arcade</a>
+</div>
+
+<section>
+  <span class="eyebrow">// About</span>
+  <h2 class="section-title">Identity File</h2>
+  <div class="grid grid-2">
+    <div class="card">
+      <span class="tag">Institution</span>
+      <h3>VIT-AP University</h3>
+      <p>Currently pursuing my degree, deep in the world of code and circuits.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Branch</span>
+      <h3>CSE — Core</h3>
+      <p>Computer Science Engineering, Core specialization.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Fuel Source</span>
+      <h3>Coffee</h3>
+      <p>Every good build session starts with a cup.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Puzzle Mode</span>
+      <h3>Sudoku</h3>
+      <p>Number grids are my favorite way to unwind — there's even one in the Arcade.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Kashish. All systems nominal.</div>
+  <div class="badge">Built at the V-TAPP 2026 Workshop</div>
+</footer>
+
+<div class="modal-overlay" id="workshopModal">
+  <div class="modal">
+    <span class="eyebrow">// System Notice</span>
+    <h3>Workshop Build</h3>
+    <p>This portfolio was created during a hands-on workshop hosted for <strong>V-TAPP 2026</strong>.</p>
+    <button class="btn" id="modalClose">Acknowledge</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
